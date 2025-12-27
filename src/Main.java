@@ -4,30 +4,35 @@ public class Main {
         System.out.println("=== GYM MANAGEMENT SYSTEM ===\n");
 
         Member m1 = new Member(1, "Alex", 22, "Standard");
-        Member m2 = new Member(2, "Maria", 17, "Basic");
+        Member m2 = new Member();
 
         Trainer t1 = new Trainer(101, "John", "Fitness", 6);
 
-        System.out.println("Members:");
+        GymFileManager fileManager = new GymFileManager("members.txt");
+
+        // PRINT OBJECTS
         System.out.println(m1);
         System.out.println(m2);
-
-        System.out.println("\nTrainer:");
         System.out.println(t1);
+        System.out.println(fileManager);
 
-        System.out.println("\nTesting methods:");
-        System.out.println("Alex adult: " + m1.isAdult());
-        System.out.println("Maria adult: " + m2.isAdult());
-        System.out.println("Trainer experienced: " + t1.isExperienced());
+        // TEST GETTERS
+        System.out.println("\nAge: " + m1.getAge());
+        System.out.println("Trainer experience: " + t1.getExperienceYears());
 
+        // TEST SETTERS
+        m2.setName("Maria");
+        m2.setAge(17);
+        m2.setMembershipType("Basic");
+
+        // TEST METHODS
+        System.out.println("\nMaria adult: " + m2.isAdult());
         m1.upgradeMembership("Premium");
-        System.out.println("Alex new membership: " + m1.getMembershipType());
+        t1.addExperience(2);
 
-        GymFileManager.saveMemberToFile(m1);
-        GymFileManager.saveMemberToFile(m2);
-        GymFileManager.saveTrainerToFile(t1);
+        // FILE WRITE
+        fileManager.rewriteData(m1.toString() + "\n" + m2.toString());
 
-        System.out.println("\nData saved to files.");
-        System.out.println("=== PROGRAM COMPLETE ===");
+
     }
 }

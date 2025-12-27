@@ -3,19 +3,30 @@ import java.io.IOException;
 
 public class GymFileManager {
 
-    public static void saveMemberToFile(Member member) {
-        try (FileWriter writer = new FileWriter("members.txt", true)) {
-            writer.write(member.toString() + "\n");
+    private String fileName;
+
+    public GymFileManager(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public void rewriteData(String data) {
+        try (FileWriter writer = new FileWriter(fileName)) {
+            writer.write(data);
         } catch (IOException e) {
-            System.out.println("Ошибка записи в файл");
+            System.out.println("File error");
         }
     }
 
-    public static void saveTrainerToFile(Trainer trainer) {
-        try (FileWriter writer = new FileWriter("trainers.txt", true)) {
-            writer.write(trainer.toString() + "\n");
-        } catch (IOException e) {
-            System.out.println("Ошибка записи в файл");
-        }
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
+    @Override
+    public String toString() {
+        return "GymFileManager{fileName='" + fileName + "'}";
     }
 }
