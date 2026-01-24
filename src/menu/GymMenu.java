@@ -1,65 +1,42 @@
 package menu;
 
-import model.*;
-import training.*;
-import exception.InvalidInputException;
-
+import model.*; // Импорт всех классов из model
+import exception.InvalidDataException; // Импорт ошибки
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class GymMenu implements Menu {
-
-    private ArrayList<Staff> staffList = new ArrayList<>();
-    private ArrayList<TrainingProgram> programs = new ArrayList<>();
+    private ArrayList<GymStaff> list = new ArrayList<>();
     private Scanner sc = new Scanner(System.in);
-
-    public GymMenu() {
-        // TEST DATA (как требуют)
-        staffList.add(new Trainer(2001, "Murat", 350000, "Strength"));
-        staffList.add(new Instructor(3001, "Dana", 250000, 20));
-        programs.add(new TrainingProgram("CrossFit", 15000));
-    }
-
-    @Override
-    public void displayMenu() {
-        System.out.println("""
-        ===== GYM SYSTEM =====
-        1. View All Staff
-        2. View Trainers Only
-        3. View Instructors Only
-        4. Make All Staff Work
-        5. View Training Programs
-        6. Conduct Training
-        0. Exit
-        """);
-    }
 
     @Override
     public void run() {
-        boolean running = true;
-
-        while (running) {
-            displayMenu();
+        while (true) {
+            System.out.println("\n1. Добавить тренера\n2. Показать всех\n0. Выход");
             try {
-                int choice = Integer.parseInt(sc.nextLine());
-
-                switch (choice) {
-                    case 1 -> staffList.forEach(System.out::println);
-                    case 2 -> staffList.stream()
-                            .filter(s -> s instanceof Trainer)
-                            .forEach(System.out::println);
-                    case 3 -> staffList.stream()
-                            .filter(s -> s instanceof Instructor)
-                            .forEach(System.out::println);
-                    case 4 -> staffList.forEach(Staff::work); // POLYMORPHISM
-                    case 5 -> programs.forEach(System.out::println);
-                    case 6 -> programs.forEach(TrainingProgram::conduct);
-                    case 0 -> running = false;
-                    default -> System.out.println("Invalid choice");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Enter a number!");
+                int choice = Integer.parseInt(sc.nextLine()); // Читаем как строку, чтобы не было ошибок
+                if (choice == 0) break;
+                if (choice == 1) addTrainer();
+                if (choice == 2) showAll();
+            } catch (Exception e) {
+                System.out.println("Ошибка: " + e.getMessage());
             }
+        }
+    }
+
+    private void addTrainer() throws InvalidDataException {
+        System.out.print("ID: "); int id = Integer.parseInt(sc.nextLine());
+        System.out.print("Имя: "); String name = sc.nextLine();
+        System.out.print("Зарплата: "); double sal = Double.parseDouble(sc.nextLine());
+        System.out.print("Стиль: "); String style = sc.nextLine();
+        list.add(new Trainer(id, name, sal, style));
+        System.out.println("Добавлен!");
+    }
+
+    private void showAll() {
+        for (GymStaff s : list) {
+            System.out.println(s);
+            s.work();
         }
     }
 }

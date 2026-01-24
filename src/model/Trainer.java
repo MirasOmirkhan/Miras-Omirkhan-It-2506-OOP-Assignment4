@@ -1,28 +1,21 @@
 package model;
+import exception.InvalidDataException;
 
-public class Trainer extends Staff {
+public class Trainer extends GymStaff implements Workable {
+    private String style;
 
-    private String specialization;
-
-    public Trainer(int id, String name, double salary, String specialization) {
+    public Trainer(int id, String name, double salary, String style) throws InvalidDataException {
         super(id, name, salary);
-        setSpecialization(specialization);
+        this.style = style;
     }
 
     @Override
     public void work() {
-        System.out.println("Trainer " + name +
-                " conducts " + specialization + " training");
+        System.out.println("Тренер " + name + " проводит занятие по " + style);
     }
 
     @Override
-    public String getRole() {
-        return "Trainer";
-    }
-
-    public void setSpecialization(String specialization) {
-        if (specialization == null || specialization.isEmpty())
-            throw new IllegalArgumentException("Specialization cannot be empty");
-        this.specialization = specialization;
+    public void performTask() {
+        System.out.println("Проверка тренажеров выполнена тренером.");
     }
 }

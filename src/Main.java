@@ -1,9 +1,9 @@
-import menu.Menu;
 import menu.GymMenu;
 
 public class Main {
     public static void main(String[] args) {
-        Menu menu = new GymMenu();
-        menu.run();
+        // Минимум кода по требованию Недели 6
+        GymMenu app = new GymMenu();
+        app.run();
     }
 }
