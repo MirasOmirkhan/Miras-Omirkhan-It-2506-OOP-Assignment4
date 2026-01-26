@@ -1,0 +1,2 @@
+Member{id=1, name='Alex', age=22, membershipType='Premium'}
+Member{id=0, name='Maria', age=17, membershipType='Basic'}

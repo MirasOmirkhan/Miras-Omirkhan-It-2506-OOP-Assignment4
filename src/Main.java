@@ -1,9 +1,9 @@
-import menu.GymMenu;
+import menu.GymMenuManager;
 
 public class Main {
     public static void main(String[] args) {
         // Минимум кода по требованию Недели 6
-        GymMenu app = new GymMenu();
-        app.run();
+        GymMenuManager menu = new GymMenuManager();
+        menu.run();
     }
 }
