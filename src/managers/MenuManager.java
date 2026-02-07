@@ -1,68 +1,98 @@
 package managers;
 
-
 import dao.MemberDAO;
 import models.*;
-import interfaces.Menu;
 import exception.InvalidMemberDataException;
 import java.util.Scanner;
-import java.util.List; // Added missing import
+import java.util.List;
 
-public class MenuManager implements Menu {
+public class MenuManager {
     private MemberDAO dao = new MemberDAO();
     private Scanner sc = new Scanner(System.in);
 
-    @Override
     public void run() {
         int choice = -1;
         while (choice != 0) {
-            System.out.println("\n--- GYM SYSTEM ---");
-            System.out.println("1. Add Member | 2. Show All | 3. Search | 4. Delete | 0. Exit");
+            System.out.println("\n--- GYM MANAGEMENT SYSTEM ---");
+            System.out.println("1. Add Regular Member");
+            System.out.println("2. Add Premium Member");
+            System.out.println("3. View All Members");
+            System.out.println("4. View Regular Only");
+            System.out.println("5. View Premium Only");
+            System.out.println("6. Update Member");
+            System.out.println("7. Delete Member");
+            System.out.println("8. Search by Name");
+            System.out.println("9. Search by Trainer");
+            System.out.println("10. Polymorphism Demo");
+            System.out.println("0. Exit");
             System.out.print("Choice: ");
+
             if (!sc.hasNextInt()) { sc.next(); continue; }
             choice = sc.nextInt();
             sc.nextLine();
 
             try {
                 switch (choice) {
-                    case 1: add(); break;
-                    case 2: show(); break;
-                    case 3: find(); break;
-                    case 4: remove(); break;
-                    case 0: System.out.println("Bye!"); break;
+                    case 1: addMember(false); break;
+                    case 2: addMember(true); break;
+                    case 3: showList(dao.getAll()); break;
+                    case 4: showList(dao.getRegularOnly()); break;
+                    case 5: showList(dao.getPremiumOnly()); break;
+                    case 6: updateMember(); break;
+                    case 7: deleteMember(); break;
+                    case 8: searchMember(); break;
+                    case 9: searchByTrainer(); break;
+                    case 10: polyDemo(); break;
+                    case 0: System.out.println("Exiting..."); break;
                 }
-            } catch (InvalidMemberDataException e) {
-                System.out.println("Input Error: " + e.getMessage());
-            }
+            } catch (Exception e) { System.out.println("Error: " + e.getMessage()); }
         }
     }
 
-    private void add() throws InvalidMemberDataException {
+    private void addMember(boolean isPremium) throws InvalidMemberDataException {
         System.out.print("Name: "); String n = sc.nextLine();
         System.out.print("Age: "); int a = sc.nextInt();
         System.out.print("Fee: "); double f = sc.nextDouble(); sc.nextLine();
-        System.out.print("Trainer: "); String t = sc.nextLine();
+
+        String t = "None";
+        if (isPremium) {
+            System.out.print("Trainer Name: ");
+            t = sc.nextLine();
+        }
         dao.add(n, a, f, t);
     }
 
-    private void show() {
-        List<Member> members = dao.getAll();
-        for (Member m : members) {
-            System.out.println(m);
-            m.checkIn();
-        }
+    private void showList(List<Member> list) {
+        if (list.isEmpty()) System.out.println("Not found.");
+        for (Member m : list) System.out.println(m);
     }
 
-    private void find() {
-        System.out.print("Enter name: ");
-        String name = sc.nextLine();
-        List<Member> results = dao.search(name);
-        for (Member m : results) System.out.println(m);
+    private void updateMember() {
+        System.out.print("ID to update: "); int id = sc.nextInt(); sc.nextLine();
+        System.out.print("New Name: "); String n = sc.nextLine();
+        System.out.print("New Age: "); int a = sc.nextInt();
+        System.out.print("New Fee: "); double f = sc.nextDouble(); sc.nextLine();
+        System.out.print("New Trainer: "); String t = sc.nextLine();
+        dao.update(id, n, a, f, t);
     }
 
-    private void remove() {
-        System.out.print("Enter ID: ");
+    private void deleteMember() {
+        System.out.print("ID to delete: ");
         dao.delete(sc.nextInt());
-        System.out.println("Deleted.");
+    }
+
+    private void searchMember() {
+        System.out.print("Enter name: ");
+        showList(dao.search(sc.nextLine()));
+    }
+
+    private void searchByTrainer() {
+        System.out.print("Enter trainer name: ");
+        showList(dao.searchByTrainer(sc.nextLine()));
+    }
+
+    private void polyDemo() {
+        System.out.println("Polymorphism Demo:");
+        for (Member m : dao.getAll()) m.checkIn();
     }
 }

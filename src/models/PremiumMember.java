@@ -12,7 +12,7 @@ public class PremiumMember extends Member {
 
     @Override
     public void checkIn() {
-        System.out.println("🌟 VIP Check-in: " + name + ". Trainer " + trainer + " is notified.");
+        System.out.println(" VIP Check-in: " + name + ". Trainer " + trainer + " is notified.");
     }
 
     @Override
